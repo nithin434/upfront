@@ -1,0 +1,4 @@
+# Netlify redirects for SPA routing
+# This ensures all routes are handled by React Router (wouter)
+
+/*    /index.html   200

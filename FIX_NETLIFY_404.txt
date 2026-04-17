@@ -1,0 +1,140 @@
+================================================================================
+                    FIX NETLIFY 404 ERROR - QUICK GUIDE
+================================================================================
+
+PROBLEM: Getting 404 errors when deploying to Netlify
+SOLUTION: Add proper Netlify configuration files
+
+================================================================================
+                         WHAT I FIXED FOR YOU
+================================================================================
+
+✅ Created netlify.toml - Main configuration file
+✅ Created apps/upfront/public/_redirects - SPA routing fix
+✅ Created NETLIFY_DEPLOYMENT.md - Complete deployment guide
+
+These files tell Netlify:
+- Where to find your app (apps/upfront)
+- How to build it (pnpm commands)
+- Where the built files are (dist/public)
+- How to handle routes (redirect to index.html)
+
+================================================================================
+                    STEP 1: PUSH TO GITHUB (REQUIRED)
+================================================================================
+
+Open Terminal and run:
+
+cd ~/Downloads/Asset-Manager-1/Asset-Manager-1
+git add .
+git commit -m "Add Netlify configuration to fix 404 errors"
+git push origin main
+
+(If push fails, you need to authenticate - see AUTHENTICATE_AND_PUSH.md)
+
+================================================================================
+                    STEP 2: REDEPLOY ON NETLIFY
+================================================================================
+
+OPTION A: If you already deployed to Netlify
+--------------------------------------------
+1. Go to: https://app.netlify.com
+2. Find your site
+3. Click "Deploys" tab
+4. Click "Trigger deploy" → "Deploy site"
+5. Wait 2-3 minutes for build to complete
+6. Check your site - 404 should be fixed!
+
+OPTION B: If this is your first deployment
+-------------------------------------------
+1. Go to: https://app.netlify.com
+2. Click "Add new site" → "Import an existing project"
+3. Choose "GitHub"
+4. Select repository: "upfrontgroup"
+5. Netlify will auto-detect settings from netlify.toml:
+   - Base directory: apps/upfront
+   - Build command: (auto-detected)
+   - Publish directory: dist/public
+6. Click "Deploy site"
+7. Wait 2-3 minutes
+8. Your site will be live!
+
+================================================================================
+                         WHY YOU GOT 404 ERRORS
+================================================================================
+
+Common causes:
+1. Wrong publish directory - Netlify was looking in wrong folder
+2. Missing _redirects file - SPA routes weren't working
+3. Wrong base directory - Netlify couldn't find your app
+4. Missing netlify.toml - No configuration for monorepo structure
+
+All of these are now fixed! ✅
+
+================================================================================
+                         VERIFY IT WORKS
+================================================================================
+
+After redeploying:
+1. Visit your Netlify URL
+2. Homepage should load ✅
+3. Click navigation links - should work ✅
+4. Refresh page on any route - should work ✅
+5. No 404 errors ✅
+
+================================================================================
+                    CONFIGURATION DETAILS
+================================================================================
+
+netlify.toml location: Asset-Manager-1/netlify.toml
+Key settings:
+  - base = "apps/upfront"
+  - publish = "dist/public"
+  - command = "cd ../.. && pnpm install && pnpm run build --filter @workspace/upfront"
+
+_redirects location: Asset-Manager-1/apps/upfront/public/_redirects
+Content:
+  /*    /index.html   200
+
+This redirects all routes to index.html for React Router (wouter) to handle.
+
+================================================================================
+                         TROUBLESHOOTING
+================================================================================
+
+If still getting 404:
+
+1. Check Netlify build log:
+   - Go to Deploys tab
+   - Click latest deploy
+   - Check for errors in log
+
+2. Verify files were pushed:
+   - Check GitHub repository
+   - Look for netlify.toml in root
+   - Look for _redirects in apps/upfront/public/
+
+3. Check build output:
+   - In Netlify deploy log, look for "Site is live"
+   - Should show files being published
+
+4. Test local build:
+   cd ~/Downloads/Asset-Manager-1/Asset-Manager-1
+   pnpm run build --filter @workspace/upfront
+   ls apps/upfront/dist/public
+   (Should see index.html and assets folder)
+
+================================================================================
+                         NEED MORE HELP?
+================================================================================
+
+See these files:
+- NETLIFY_DEPLOYMENT.md - Complete deployment guide
+- AUTHENTICATE_AND_PUSH.md - GitHub authentication help
+- QUICK_START_GUIDE.md - General project guide
+
+================================================================================
+
+READY TO FIX? Run the commands in STEP 1 above!
+
+================================================================================
